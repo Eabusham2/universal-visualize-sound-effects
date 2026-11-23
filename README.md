@@ -238,3 +238,12 @@ launch.
 - Stereo cannot resolve front vs. back (only left/right/center)
 - Heuristic classification has inherent false positives on unusual audio
 - Windows only (WASAPI + Win32 layered windows)
+
+## Search keywords (ignore)
+
+`soundoverlay`, `windows`, `win32`, `native-c`, `audio-visualizer`, `game-audio`,
+`sound-effects`, `audio-overlay`, `transparent-overlay`, `click-through-overlay`, `hud`, `wasapi`,
+`loopback-audio`, `audio-capture`, `fft`, `signal-processing`, `spectral-flux`, `onset-detection`,
+`noise-floor`, `frequency-bands`, `stereo-audio`, `stereo-localization`, `footstep-detection`, `gunshot-detection`,
+`vehicle-sounds`, `explosion-detection`, `game-profiles`, `audio-device-picker`, `sensitivity-control`, `global-hotkeys`,
+`system-tray`, `event-log`, `settings-persistence`, `device-loss-recovery`, `gdi`, `sound-visualization`
