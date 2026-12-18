@@ -75,7 +75,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" SoundOverlay.exe \
+          # Package managers (winget, Chocolatey, Scoop) check downloads against this.
+          sha256sum SoundOverlay.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release create "${GITHUB_REF_NAME}" SoundOverlay.exe SHA256SUMS.txt \
             --repo "${GITHUB_REPOSITORY}" \
             --title "SoundOverlay ${GITHUB_REF_NAME}" \
             --generate-notes
