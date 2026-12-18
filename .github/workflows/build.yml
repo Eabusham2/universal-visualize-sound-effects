@@ -32,7 +32,7 @@ jobs:
       - name: Verify binary
         run: |
           file SoundOverlay.exe
-          file SoundOverlay.exe | grep -q "PE32+ executable (GUI) x86-64"
+          file SoundOverlay.exe | grep -qE "PE32\+ executable.*\(GUI\).*x86-64"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
