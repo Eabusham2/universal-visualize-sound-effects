@@ -122,9 +122,9 @@ executable on every push.
 
 - **Latest build**: Actions tab → newest **Build SoundOverlay** run →
   **Artifacts** → `SoundOverlay` (artifacts expire after 90 days)
-- **Tagged release**: pushing a `v*` tag (e.g. `git tag v1.0 && git push
-  origin v1.0`) publishes a GitHub Release with `SoundOverlay.exe`
-  attached, giving a permanent download link
+- **Release**: each new version in `resource.rc` that reaches `main` is
+  published once as a GitHub Release with `SoundOverlay.exe` and
+  `SHA256SUMS.txt` attached, giving a permanent download link
 
 ## Building
 

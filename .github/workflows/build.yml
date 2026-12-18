@@ -59,26 +59,37 @@ jobs:
           path: build/SoundOverlay.exe
           if-no-files-found: error
 
-  # Pushing a tag like v1.1.0 creates a GitHub Release with the exe
-  # attached, giving a permanent download link (artifacts expire).
+  # Each version is published once as a GitHub Release (a permanent download
+  # link; artifacts expire). A push to main releases the ProductVersion in
+  # resource.rc if it has no release yet; raise the version to publish a new
+  # build. winget, Chocolatey and Scoop pin the files by SHA-256, so a
+  # published release is never re-uploaded.
   release:
     needs: [build, msvc]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: SoundOverlay
-      - name: Create release
+          path: dist
+      - name: Publish the release for this version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Package managers (winget, Chocolatey, Scoop) check downloads against this.
+          # "1.1.0.0" in resource.rc -> 1.1.0
+          version=$(sed -n 's/.*VALUE "ProductVersion", *"\([0-9.]*\)".*/\1/p' resource.rc | head -n 1 | sed 's/\.0$//')
+          test -n "$version"
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "SoundOverlay $version is already released; its files stay as published."
+            exit 0
+          fi
+          cd dist
           sha256sum SoundOverlay.exe > SHA256SUMS.txt
           cat SHA256SUMS.txt
-          gh release create "${GITHUB_REF_NAME}" SoundOverlay.exe SHA256SUMS.txt \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "SoundOverlay ${GITHUB_REF_NAME}" \
-            --generate-notes
+          gh release create "$tag" SoundOverlay.exe SHA256SUMS.txt --target "$GITHUB_SHA" \
+            --title "SoundOverlay $tag" --generate-notes
